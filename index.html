@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Nokia 1600 Cricket | Created by @ranghad_</title>
+  <meta name="description" content="Play the classic Nokia 1600 Cricket game right in your browser! Created by @ranghad_" />
+  <style>
+    :root {
+      --phone-body: #1f242d;
+      --phone-trim: #3b4454;
+      --lcd-bg: #8bac0f;
+      --lcd-dark: #0f380f;
+      --lcd-mid: #306230;
+      --lcd-light: #9bbc0f;
+      --key-bg: #2b313d;
+      --key-active: #15181e;
+    }
+
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      font-family: 'Courier New', Courier, monospace;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at center, #2c3e50 0%, #0f141a 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 15px;
+      color: #fff;
+    }
+
+    /* Nokia 1600 Casing */
+    .nokia-phone {
+      width: 310px;
+      background: linear-gradient(145deg, #2a313d, #171b22);
+      border-radius: 42px 42px 54px 54px;
+      padding: 18px 20px 28px;
+      box-shadow:
+        0 25px 50px rgba(0, 0, 0, 0.7),
+        inset 0 2px 4px rgba(255, 255, 255, 0.2),
+        inset 0 -4px 8px rgba(0, 0, 0, 0.8);
+      border: 3px solid #3f4859;
+      position: relative;
+    }
+
+    /* Earpiece */
+    .earpiece {
+      width: 54px;
+      height: 6px;
+      background: #0d1015;
+      border-radius: 4px;
+      margin: 0 auto 10px;
+      box-shadow: inset 0 1px 2px rgba(255,255,255,0.15);
+    }
+
+    .brand-logo {
+      text-align: center;
+      font-family: Arial, Helvetica, sans-serif;
+      font-weight: 800;
+      letter-spacing: 3px;
+      font-size: 14px;
+      color: #d0d7e2;
+      margin-bottom: 10px;
+      text-shadow: 0 1px 2px #000;
+    }
+
+    /* Screen Bezel */
+    .screen-bezel {
+      background: #111419;
+      padding: 12px 12px 16px;
+      border-radius: 16px 16px 24px 24px;
+      border: 2px solid #4e596e;
+      box-shadow: inset 0 4px 10px rgba(0,0,0,0.9);
+      margin-bottom: 14px;
+    }
+
+    .lcd-wrapper {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 96 / 68;
+      background: var(--lcd-bg);
+      border: 3px solid #2b331a;
+      box-shadow: inset 0 0 12px rgba(15, 56, 15, 0.35);
+      overflow: hidden;
+    }
+
+    /* Pixel grid overlay for authentic 1600 look */
+    .lcd-wrapper::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: 
+        linear-gradient(rgba(15, 56, 15, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(15, 56, 15, 0.08) 1px, transparent 1px);
+      background-size: 2.5px 2.5px;
+      pointer-events: none;
+    }
+
+    canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      image-rendering: pixelated;
+    }
+
+    .credit-badge {
+      text-align: center;
+      font-size: 10px;
+      color: #9aa5b8;
+      margin-top: 6px;
+      letter-spacing: 0.5px;
+    }
+
+    /* Soft Keys & D-Pad */
+    .nav-cluster {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr 1fr;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .soft-col {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .btn-soft {
+      background: linear-gradient(180deg, #3b4454, #222731);
+      border: 1px solid #556177;
+      border-radius: 10px;
+      height: 28px;
+      color: #e2e8f0;
+      font-size: 11px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #101318;
+    }
+
+    .btn-call {
+      color: #4ade80;
+    }
+
+    .btn-end {
+      color: #f87171;
+    }
+
+    .dpad {
+      width: 78px;
+      height: 78px;
+      margin: 0 auto;
+      background: linear-gradient(145deg, #4b5568, #282e3a);
+      border-radius: 22px;
+      border: 2px solid #74829c;
+      display: grid;
+      grid-template-areas:
+        ". up ."
+        "left center right"
+        ". down .";
+      padding: 4px;
+      box-shadow: 0 4px 0 #101318;
+    }
+
+    .dpad button {
+      background: transparent;
+      border: none;
+      color: #cbd5e1;
+      font-size: 10px;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .dpad .center-btn {
+      grid-area: center;
+      background: #1f242d;
+      border-radius: 8px;
+      border: 1px solid #64748b;
+      font-weight: bold;
+      color: #fff;
+    }
+
+    /* Numeric Keypad */
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .num-btn {
+      background: linear-gradient(180deg, #353d4b, #1e232b);
+      border: 1px solid #4c566a;
+      border-radius: 14px;
+      height: 36px;
+      color: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #0d1015;
+      transition: transform 0.05s;
+    }
+
+    .num-btn:active, .btn-soft:active, .dpad button:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #0d1015;
+    }
+
+    .num-btn .digit {
+      font-size: 14px;
+      font-weight: bold;
+      line-height: 1;
+    }
+
+    .num-btn .sub {
+      font-size: 8px;
+      color: #94a3b8;
+      letter-spacing: 0.5px;
+    }
+
+    /* Share Modal / Bar */
+    .share-panel {
+      margin-top: 16px;
+      width: 310px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 16px;
+      padding: 12px;
+      text-align: center;
+      backdrop-filter: blur(8px);
+    }
+
+    .share-title {
+      font-size: 12px;
+      color: #cbd5e1;
+      margin-bottom: 10px;
+      font-weight: bold;
+    }
+
+    .share-buttons {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .share-btn {
+      border: none;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 12px;
+      font-weight: bold;
+      color: #fff;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: opacity 0.2s;
+    }
+
+    .share-btn:hover { opacity: 0.9; }
+    .btn-x { background: #000000; border: 1px solid #333; }
+    .btn-fb { background: #1877F2; }
+    .btn-ig { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
+    .btn-wa { background: #25D366; color: #0b141a; }
+
+    .footer-credit {
+      margin-top: 14px;
+      font-size: 12px;
+      color: #94a3b8;
+    }
+
+    .footer-credit a {
+      color: #8bac0f;
+      text-decoration: none;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="nokia-phone">
+    <div class="earpiece"></div>
+    <div class="brand-logo">NOKIA</div>
+
+    <div class="screen-bezel">
+      <div class="lcd-wrapper">
+        <canvas id="gameCanvas" width="192" height="136"></canvas>
+      </div>
+      <div class="credit-badge">Created by @ranghad_</div>
+    </div>
+
+    <!-- Navigation Cluster -->
+    <div class="nav-cluster">
+      <div class="soft-col">
+        <button class="btn-soft" onclick="handleInput('SELECT')">—</button>
+        <button class="btn-soft btn-call" onclick="handleInput('SELECT')">📞</button>
+      </div>
+
+      <div class="dpad">
+        <button style="grid-area: up" onclick="handleInput('UP')">▲</button>
+        <button style="grid-area: left" onclick="handleInput('LEFT')">◄</button>
+        <button class="center-btn" onclick="handleInput('HIT')">OK</button>
+        <button style="grid-area: right" onclick="handleInput('RIGHT')">►</button>
+        <button style="grid-area: down" onclick="handleInput('DOWN')">▼</button>
+      </div>
+
+      <div class="soft-col">
+        <button class="btn-soft" onclick="toggleSound()">🔊</button>
+        <button class="btn-soft btn-end" onclick="resetToMenu()">✖</button>
+      </div>
+    </div>
+
+    <!-- Numeric Keypad -->
+    <div class="keypad">
+      <button class="num-btn" onclick="handleInput('1')"><span class="digit">1</span><span class="sub">.,?!</span></button>
+      <button class="num-btn" onclick="handleInput('2')"><span class="digit">2</span><span class="sub">abc</span></button>
+      <button class="num-btn" onclick="handleInput('3')"><span class="digit">3</span><span class="sub">def</span></button>
+      <button class="num-btn" onclick="handleInput('4')"><span class="digit">4</span><span class="sub">ghi</span></button>
+      <button class="num-btn" onclick="handleInput('5')"><span class="digit">5</span><span class="sub">jkl • HIT</span></button>
+      <button class="num-btn" onclick="handleInput('6')"><span class="digit">6</span><span class="sub">mno</span></button>
+      <button class="num-btn" onclick="handleInput('7')"><span class="digit">7</span><span class="sub">pqrs</span></button>
+      <button class="num-btn" onclick="handleInput('8')"><span class="digit">8</span><span class="sub">tuv</span></button>
+      <button class="num-btn" onclick="handleInput('9')"><span class="digit">9</span><span class="sub">wxyz</span></button>
+      <button class="num-btn" onclick="handleInput('*')"><span class="digit">*</span><span class="sub">+</span></button>
+      <button class="num-btn" onclick="handleInput('0')"><span class="digit">0</span><span class="sub">_</span></button>
+      <button class="num-btn" onclick="handleInput('#')"><span class="digit">#</span><span class="sub">⇧</span></button>
+    </div>
+  </div>
+
+  <!-- Social Share Section -->
+  <div class="share-panel">
+    <div class="share-title" id="shareLabel">SHARE YOUR HIGH SCORE</div>
+    <div class="share-buttons">
+      <button class="share-btn btn-x" onclick="shareScore('x')">𝕏 Post on X</button>
+      <button class="share-btn btn-fb" onclick="shareScore('fb')">f Facebook</button>
+      <button class="share-btn btn-ig" onclick="downloadScoreCard()">📸 Insta Card</button>
+      <button class="share-btn btn-wa" onclick="shareScore('wa')">💬 WhatsApp</button>
+    </div>
+  </div>
+
+  <div class="footer-credit">
+    Nokia 1600 Cricket Edition • Created by <a href="https://x.com/ranghad_" target="_blank">@ranghad_</a>
+  </div>
+
+  <script>
+    const canvas = document.getElementById('gameCanvas');
+    const ctx = canvas.getContext('2d');
+
+    // Nokia 1600 Color Palette
+    const BG = '#8bac0f';
+    const DARK = '#0f380f';
+    const MID = '#306230';
+
+    // Game State
+    let state = 'MENU'; // MENU, PLAYING, RESULT, GAMEOVER
+    let oversOptions = [2, 5, 10];
+    let selectedOversIdx = 0;
+    let totalBalls = 12;
+    let ballsBowled = 0;
+    let runs = 0;
+    let wickets = 0;
+    let maxWickets = 3;
+    let highScore = parseInt(localStorage.getItem('nokia1600_cricket_hs') || '0', 10);
+    let soundEnabled = true;
+
+    // Ball & Batting Physics
+    let ball = {
+      x: 96,
+      y: 28,
+      vy: 0,
+      vx: 0,
+      radius: 2.5,
+      active: false,
+      hit: false,
+      resultText: '',
+      timer: 0
+    };
+
+    let batsman = {
+      swinging: false,
+      swingTimer: 0,
+      shotDirection: 0 // -1 left, 0 straight, 1 right
+    };
+
+    let fielders = [
+      { x: 35, y: 55 },
+      { x: 157, y: 55 },
+      { x: 25, y: 95 },
+      { x: 167, y: 95 },
+      { x: 60, y: 40 },
+      { x: 132, y: 40 }
+    ];
+
+    // Retro Nokia Buzzer Audio
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    function beep(freq, duration = 0.08, type = 'square') {
+      if (!soundEnabled) return;
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + duration);
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      if (soundEnabled) beep(880, 0.1);
+    }
+
+    function resetToMenu() {
+      state = 'MENU';
+      beep(440, 0.08);
+    }
+
+    function startGame() {
+      totalBalls = oversOptions[selectedOversIdx] * 6;
+      ballsBowled = 0;
+      runs = 0;
+      wickets = 0;
+      state = 'PLAYING';
+      beep(660, 0.1);
+      setTimeout(() => beep(880, 0.12), 100);
+      bowlNextBall();
+    }
+
+    function bowlNextBall() {
+      if (ballsBowled >= totalBalls || wickets >= maxWickets) {
+        endGame();
+        return;
+      }
+      state = 'PLAYING';
+      ball.x = 96 + (Math.random() * 12 - 6);
+      ball.y = 28;
+      ball.vy = 1.45 + Math.random() * 0.85; // Variable speed
+      ball.vx = (96 - ball.x) * 0.015 + (Math.random() * 0.3 - 0.15);
+      ball.active = true;
+      ball.hit = false;
+      ball.resultText = '';
+    }
+
+    function endGame() {
+      state = 'GAMEOVER';
+      if (runs > highScore) {
+        highScore = runs;
+        localStorage.setItem('nokia1600_cricket_hs', highScore);
+      }
+      document.getElementById('shareLabel').innerText = `SCORE: ${runs}/${wickets} • SHARE NOW!`;
+      beep(523, 0.12);
+      setTimeout(() => beep(659, 0.12), 130);
+      setTimeout(() => beep(784, 0.25), 260);
+    }
+
+    function swingBat(dir = 0) {
+      if (state !== 'PLAYING' || batsman.swinging) return;
+      batsman.swinging = true;
+      batsman.swingTimer = 14;
+      batsman.shotDirection = dir;
+      beep(320, 0.05);
+
+      // Check timing window (sweet spot around y = 104 to 116)
+      if (ball.active && !ball.hit) {
+        const dist = Math.abs(ball.y - 110);
+        if (dist <= 13) {
+          ball.hit = true;
+          ballsBowled++;
+          let scored = 0;
+          let label = '';
+
+          if (dist <= 2.5) {
+            scored = 6;
+            label = 'SIX! 6';
+            beep(987, 0.2);
+          } else if (dist <= 5.5) {
+            scored = 4;
+            label = 'FOUR! 4';
+            beep(784, 0.15);
+          } else if (dist <= 9) {
+            scored = Math.random() > 0.4 ? 2 : 1;
+            label = `${scored} RUN${scored > 1 ? 'S' : ''}`;
+            beep(600, 0.1);
+          } else {
+            // Edge catch chance
+            if (Math.random() < 0.45) {
+              wickets++;
+              label = 'CAUGHT OUT!';
+              beep(180, 0.3);
+            } else {
+              scored = 1;
+              label = '1 RUN';
+              beep(550, 0.1);
+            }
+          }
+
+          runs += scored;
+          ball.resultText = label;
+          // Send ball flying into field
+          const angle = (dir * 0.6) + (Math.random() * 0.5 - 0.25);
+          ball.vy = -3.2;
+          ball.vx = Math.sin(angle) * 3.5;
+          state = 'RESULT';
+          ball.timer = 55;
+        }
+      }
+    }
+
+    function handleInput(key) {
+      if (state === 'MENU') {
+        if (key === 'LEFT' || key === '4') {
+          selectedOversIdx = (selectedOversIdx + oversOptions.length - 1) % oversOptions.length;
+          beep(520, 0.05);
+        } else if (key === 'RIGHT' || key === '6') {
+          selectedOversIdx = (selectedOversIdx + 1) % oversOptions.length;
+          beep(520, 0.05);
+        } else if (key === 'SELECT' || key === 'HIT' || key === '5') {
+          startGame();
+        }
+        return;
+      }
+
+      if (state === 'GAMEOVER') {
+        if (key === 'SELECT' || key === 'HIT' || key === '5') {
+          startGame();
+        }
+        return;
+      }
+
+      if (state === 'PLAYING') {
+        if (['1', '4', '7', 'LEFT'].includes(key)) swingBat(-1);
+        else if (['3', '6', '9', 'RIGHT'].includes(key)) swingBat(1);
+        else if (['2', '5', '8', '0', 'HIT', 'UP', 'DOWN', 'SELECT'].includes(key)) swingBat(0);
+      }
+    }
+
+    // Keyboard Support
+    window.addEventListener('keydown', (e) => {
+      if (['ArrowLeft', 'a', 'A'].includes(e.key)) handleInput('LEFT');
+      else if (['ArrowRight', 'd', 'D'].includes(e.key)) handleInput('RIGHT');
+      else if ([' ', 'Enter', 'ArrowUp', 'w', 'W'].includes(e.key)) {
+        e.preventDefault();
+        handleInput('HIT');
+      } else if (e.key >= '0' && e.key <= '9') {
+        handleInput(e.key);
+      }
+    });
+
+    function update() {
+      if (batsman.swinging) {
+        batsman.swingTimer--;
+        if (batsman.swingTimer <= 0) batsman.swinging = false;
+      }
+
+      if (state === 'PLAYING' && ball.active) {
+        ball.x += ball.vx;
+        ball.y += ball.vy;
+
+        // Bowled!
+        if (ball.y >= 119 && !ball.hit) {
+          ball.active = false;
+          ballsBowled++;
+          wickets++;
+          ball.resultText = 'BOWLED!';
+          beep(150, 0.35);
+          state = 'RESULT';
+          ball.timer = 55;
+        }
+      } else if (state === 'RESULT') {
+        ball.x += ball.vx;
+        ball.y += ball.vy;
+        ball.timer--;
+        if (ball.timer <= 0) {
+          bowlNextBall();
+        }
+      }
+    }
+
+    function drawPixelText(text, x, y, size = 10, align = 'center') {
+      ctx.fillStyle = DARK;
+      ctx.font = `bold ${size}px "Courier New", monospace`;
+      ctx.textAlign = align;
+      ctx.fillText(text, x, y);
+    }
+
+    function draw() {
+      ctx.fillStyle = BG;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Outer border
+      ctx.strokeStyle = DARK;
+      ctx.lineWidth = 2;
+      ctx.strokeRect(2, 2, canvas.width - 4, canvas.height - 4);
+
+      if (state === 'MENU') {
+        // Header bar
+        ctx.fillStyle = DARK;
+        ctx.fillRect(4, 4, canvas.width - 8, 16);
+        ctx.fillStyle = BG;
+        ctx.font = 'bold 11px "Courier New", monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText('NOKIA 1600 CRICKET', 96, 15);
+
+        // Pixel Trophy / Bat icon
+        ctx.fillStyle = DARK;
+        ctx.fillRect(92, 28, 8, 20);
+        ctx.fillRect(94, 22, 4, 6);
+        ctx.beginPath();
+        ctx.arc(107, 44, 4, 0, Math.PI * 2);
+        ctx.fill();
+
+        drawPixelText(`OVERS: < ${oversOptions[selectedOversIdx]} >`, 96, 66, 11);
+        drawPixelText(`HIGH SCORE: ${highScore}`, 96, 82, 10);
+        drawPixelText('PRESS 5 / OK TO BAT', 96, 102, 10);
+
+        // Credit line inside LCD
+        ctx.fillStyle = MID;
+        ctx.font = 'bold 9px "Courier New", monospace';
+        ctx.fillText('Created by @ranghad_', 96, 124);
+        return;
+      }
+
+      // Top HUD
+      ctx.fillStyle = DARK;
+      ctx.fillRect(2, 2, canvas.width - 4, 15);
+      ctx.fillStyle = BG;
+      ctx.font = 'bold 10px "Courier New", monospace';
+      ctx.textAlign = 'left';
+      const ovDisplay = `${Math.floor(ballsBowled / 6)}.${ballsBowled % 6}/${totalBalls / 6}`;
+      ctx.fillText(`RUN:${runs}/${wickets}`, 6, 13);
+      ctx.textAlign = 'right';
+      ctx.fillText(`OV:${ovDisplay}`, 186, 13);
+
+      // Cricket Pitch
+      ctx.strokeStyle = MID;
+      ctx.lineWidth = 1;
+      ctx.strokeRect(76, 26, 40, 96);
+
+      // Crease lines
+      ctx.beginPath();
+      ctx.moveTo(72, 34); ctx.lineTo(120, 34);
+      ctx.moveTo(72, 112); ctx.lineTo(120, 112);
+      ctx.stroke();
+
+      // Wickets (Top & Bottom)
+      ctx.fillStyle = DARK;
+      ctx.fillRect(91, 24, 2, 7);
+      ctx.fillRect(95, 24, 2, 7);
+      ctx.fillRect(99, 24, 2, 7);
+
+      ctx.fillRect(91, 117, 2, 7);
+      ctx.fillRect(95, 117, 2, 7);
+      ctx.fillRect(99, 117, 2, 7);
+
+      // Fielders
+      fielders.forEach(f => {
+        ctx.fillRect(f.x - 2, f.y - 4, 4, 4);
+        ctx.fillRect(f.x - 3, f.y, 6, 5);
+      });
+
+      // Bowler
+      ctx.fillRect(86, 24, 4, 4);
+      ctx.fillRect(85, 28, 6, 6);
+
+      // Batsman
+      ctx.fillRect(84, 103, 5, 5); // Head
+      ctx.fillRect(83, 108, 7, 8); // Body
+
+      // Bat animation
+      ctx.save();
+      ctx.translate(90, 111);
+      if (batsman.swinging) {
+        ctx.rotate(-1.1 + batsman.shotDirection * 0.4);
+      } else {
+        ctx.rotate(0.3);
+      }
+      ctx.fillRect(0, -2, 12, 3);
+      ctx.restore();
+
+      // Ball
+      if (ball.y > 16 && ball.y < 134 && ball.x > 4 && ball.x < 188) {
+        ctx.beginPath();
+        ctx.arc(ball.x, ball.y, ball.radius, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Result Banner
+      if (state === 'RESULT') {
+        ctx.fillStyle = BG;
+        ctx.fillRect(36, 54, 120, 22);
+        ctx.strokeStyle = DARK;
+        ctx.lineWidth = 2;
+        ctx.strokeRect(36, 54, 120, 22);
+        drawPixelText(ball.resultText, 96, 69, 12);
+      }
+
+      // Game Over Overlay
+      if (state === 'GAMEOVER') {
+        ctx.fillStyle = BG;
+        ctx.fillRect(16, 26, 160, 88);
+        ctx.strokeStyle = DARK;
+        ctx.lineWidth = 2;
+        ctx.strokeRect(16, 26, 160, 88);
+
+        drawPixelText('INNINGS OVER!', 96, 42, 12);
+        drawPixelText(`SCORE: ${runs}/${wickets}`, 96, 58, 12);
+        drawPixelText(`BEST: ${highScore}`, 96, 73, 10);
+        drawPixelText('PRESS 5 TO REPLAY', 96, 90, 10);
+        ctx.fillStyle = MID;
+        ctx.font = 'bold 8px "Courier New", monospace';
+        ctx.fillText('Created by @ranghad_', 96, 106);
+      }
+    }
+
+    function loop() {
+      update();
+      draw();
+      requestAnimationFrame(loop);
+    }
+
+    // Social Share Logic
+    function getShareText() {
+      const scoreToShare = state === 'GAMEOVER' ? `${runs}/${wickets}` : `${highScore} (Best)`;
+      return `🏏 I scored ${scoreToShare} in Nokia 1600 Cricket! Can you beat my score? Play now! Created by @ranghad_`;
+    }
+
+    function shareScore(platform) {
+      const text = encodeURIComponent(getShareText());
+      const url = encodeURIComponent(window.location.href);
+
+      let shareUrl = '';
+      if (platform === 'x') {
+        shareUrl = `https://twitter.com/intent/tweet?text=${text}&url=${url}`;
+      } else if (platform === 'fb') {
+        shareUrl = `https://www.facebook.com/sharer/sharer.php?u=${url}&quote=${text}`;
+      } else if (platform === 'wa') {
+        shareUrl = `https://api.whatsapp.com/send?text=${text}%20${url}`;
+      }
+      window.open(shareUrl, '_blank', 'noopener,noreferrer');
+    }
+
+    // Generate Shareable PNG Card for Instagram Stories/Posts
+    function downloadScoreCard() {
+      const card = document.createElement('canvas');
+      card.width = 600;
+      card.height = 600;
+      const c = card.getContext('2d');
+
+      // Background
+      c.fillStyle = '#8bac0f';
+      c.fillRect(0, 0, 600, 600);
+
+      // Nokia Pixel Border
+      c.strokeStyle = '#0f380f';
+      c.lineWidth = 16;
+      c.strokeRect(24, 24, 552, 552);
+
+      // Header Banner
+      c.fillStyle = '#0f380f';
+      c.fillRect(48, 48, 504, 70);
+      c.fillStyle = '#8bac0f';
+      c.font = 'bold 34px "Courier New", monospace';
+      c.textAlign = 'center';
+      c.fillText('NOKIA 1600 CRICKET', 300, 94);
+
+      // Score Display
+      const displayScore = state === 'GAMEOVER' ? `${runs}/${wickets}` : `${highScore}`;
+      const label = state === 'GAMEOVER' ? 'FINAL SCORE' : 'HIGH SCORE';
+
+      c.fillStyle = '#0f380f';
+      c.font = 'bold 32px "Courier New", monospace';
+      c.fillText(label, 300, 210);
+
+      c.font = 'bold 110px "Courier New", monospace';
+      c.fillText(displayScore, 300, 330);
+
+      c.font = 'bold 26px "Courier New", monospace';
+      c.fillText(`BEST SCORE: ${highScore}`, 300, 405);
+
+      // Footer Credit
+      c.fillStyle = '#306230';
+      c.font = 'bold 24px "Courier New", monospace';
+      c.fillText('Created by @ranghad_', 300, 520);
+
+      const link = document.createElement('a');
+      link.download = `nokia-1600-cricket-${displayScore.replace('/', '-')}.png`;
+      link.href = card.toDataURL('image/png');
+      link.click();
+
+      alert('Scorecard image downloaded! Upload it directly to your Instagram Story or Post.');
+    }
+
+    loop();
+  </script>
+</body>
+</html>
