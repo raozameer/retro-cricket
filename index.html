@@ -4,17 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Nokia 1600 Cricket | Created by @ranghad_</title>
-  <meta name="description" content="Play the classic Nokia 1600 Cricket game right in your browser! Created by @ranghad_" />
+  <meta name="description" content="Play the classic Nokia 1600 Cricket game with Batting, Bowling, Daily Challenges, and Leaderboard. Created by @ranghad_" />
   <style>
     :root {
-      --phone-body: #1f242d;
-      --phone-trim: #3b4454;
       --lcd-bg: #8bac0f;
       --lcd-dark: #0f380f;
       --lcd-mid: #306230;
       --lcd-light: #9bbc0f;
-      --key-bg: #2b313d;
-      --key-active: #15181e;
     }
 
     * {
@@ -27,36 +23,35 @@
     body {
       margin: 0;
       min-height: 100vh;
-      background: radial-gradient(circle at center, #2c3e50 0%, #0f141a 100%);
+      background: radial-gradient(circle at center, #263238 0%, #0b0f13 100%);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 15px;
+      padding: 14px;
       color: #fff;
     }
 
-    /* Nokia 1600 Casing */
+    /* Nokia 1600 Hardware Shell */
     .nokia-phone {
-      width: 310px;
-      background: linear-gradient(145deg, #2a313d, #171b22);
-      border-radius: 42px 42px 54px 54px;
-      padding: 18px 20px 28px;
+      width: 320px;
+      background: linear-gradient(145deg, #2b323e, #161a21);
+      border-radius: 44px 44px 56px 56px;
+      padding: 16px 20px 26px;
       box-shadow:
-        0 25px 50px rgba(0, 0, 0, 0.7),
-        inset 0 2px 4px rgba(255, 255, 255, 0.2),
-        inset 0 -4px 8px rgba(0, 0, 0, 0.8);
-      border: 3px solid #3f4859;
+        0 26px 55px rgba(0, 0, 0, 0.75),
+        inset 0 2px 4px rgba(255, 255, 255, 0.22),
+        inset 0 -5px 10px rgba(0, 0, 0, 0.85);
+      border: 3px solid #434d5f;
       position: relative;
     }
 
-    /* Earpiece */
     .earpiece {
-      width: 54px;
+      width: 56px;
       height: 6px;
-      background: #0d1015;
+      background: #0c0f14;
       border-radius: 4px;
-      margin: 0 auto 10px;
+      margin: 0 auto 8px;
       box-shadow: inset 0 1px 2px rgba(255,255,255,0.15);
     }
 
@@ -64,21 +59,21 @@
       text-align: center;
       font-family: Arial, Helvetica, sans-serif;
       font-weight: 800;
-      letter-spacing: 3px;
+      letter-spacing: 3.5px;
       font-size: 14px;
-      color: #d0d7e2;
+      color: #d6dde8;
       margin-bottom: 10px;
       text-shadow: 0 1px 2px #000;
     }
 
     /* Screen Bezel */
     .screen-bezel {
-      background: #111419;
-      padding: 12px 12px 16px;
+      background: #101318;
+      padding: 12px 12px 14px;
       border-radius: 16px 16px 24px 24px;
-      border: 2px solid #4e596e;
-      box-shadow: inset 0 4px 10px rgba(0,0,0,0.9);
-      margin-bottom: 14px;
+      border: 2px solid #525e75;
+      box-shadow: inset 0 4px 12px rgba(0,0,0,0.95);
+      margin-bottom: 13px;
     }
 
     .lcd-wrapper {
@@ -86,20 +81,22 @@
       width: 100%;
       aspect-ratio: 96 / 68;
       background: var(--lcd-bg);
-      border: 3px solid #2b331a;
-      box-shadow: inset 0 0 12px rgba(15, 56, 15, 0.35);
+      border: 3px solid #273016;
+      box-shadow:
+        inset 0 0 14px rgba(15, 56, 15, 0.42),
+        0 0 8px rgba(139, 172, 15, 0.15);
       overflow: hidden;
     }
 
-    /* Pixel grid overlay for authentic 1600 look */
+    /* Authentic Dot-Matrix Pixel Grid */
     .lcd-wrapper::after {
       content: "";
       position: absolute;
       inset: 0;
-      background-image: 
-        linear-gradient(rgba(15, 56, 15, 0.08) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(15, 56, 15, 0.08) 1px, transparent 1px);
-      background-size: 2.5px 2.5px;
+      background-image:
+        linear-gradient(rgba(15, 56, 15, 0.11) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(15, 56, 15, 0.11) 1px, transparent 1px);
+      background-size: 2.6px 2.6px;
       pointer-events: none;
     }
 
@@ -118,10 +115,23 @@
       letter-spacing: 0.5px;
     }
 
+    /* Vibration / Tactile Press Animation */
+    @keyframes keyVibrate {
+      0% { transform: translate(0, 1px); }
+      25% { transform: translate(-1.5px, 2px); }
+      50% { transform: translate(1.5px, 2px); }
+      75% { transform: translate(-1px, 1.5px); }
+      100% { transform: translate(0, 0); }
+    }
+
+    .vibrate-press {
+      animation: keyVibrate 0.11s linear;
+    }
+
     /* Soft Keys & D-Pad */
     .nav-cluster {
       display: grid;
-      grid-template-columns: 1fr 1.3fr 1fr;
+      grid-template-columns: 1fr 1.35fr 1fr;
       align-items: center;
       gap: 8px;
       margin-bottom: 12px;
@@ -134,39 +144,34 @@
     }
 
     .btn-soft {
-      background: linear-gradient(180deg, #3b4454, #222731);
-      border: 1px solid #556177;
+      background: linear-gradient(180deg, #3c4556, #212630);
+      border: 1px solid #57637a;
       border-radius: 10px;
       height: 28px;
       color: #e2e8f0;
       font-size: 11px;
       font-weight: bold;
       cursor: pointer;
-      box-shadow: 0 3px 0 #101318;
+      box-shadow: 0 3px 0 #0f1217;
     }
 
-    .btn-call {
-      color: #4ade80;
-    }
-
-    .btn-end {
-      color: #f87171;
-    }
+    .btn-call { color: #4ade80; }
+    .btn-end { color: #f87171; }
 
     .dpad {
-      width: 78px;
-      height: 78px;
+      width: 80px;
+      height: 80px;
       margin: 0 auto;
-      background: linear-gradient(145deg, #4b5568, #282e3a);
+      background: linear-gradient(145deg, #4d586c, #272d39);
       border-radius: 22px;
-      border: 2px solid #74829c;
+      border: 2px solid #7685a0;
       display: grid;
       grid-template-areas:
         ". up ."
         "left center right"
         ". down .";
       padding: 4px;
-      box-shadow: 0 4px 0 #101318;
+      box-shadow: 0 4px 0 #0f1217;
     }
 
     .dpad button {
@@ -180,7 +185,7 @@
 
     .dpad .center-btn {
       grid-area: center;
-      background: #1f242d;
+      background: #1d222b;
       border-radius: 8px;
       border: 1px solid #64748b;
       font-weight: bold;
@@ -195,8 +200,8 @@
     }
 
     .num-btn {
-      background: linear-gradient(180deg, #353d4b, #1e232b);
-      border: 1px solid #4c566a;
+      background: linear-gradient(180deg, #363e4d, #1d222a);
+      border: 1px solid #4e586d;
       border-radius: 14px;
       height: 36px;
       color: #f8fafc;
@@ -206,11 +211,9 @@
       justify-content: center;
       cursor: pointer;
       box-shadow: 0 3px 0 #0d1015;
-      transition: transform 0.05s;
     }
 
     .num-btn:active, .btn-soft:active, .dpad button:active {
-      transform: translateY(2px);
       box-shadow: 0 1px 0 #0d1015;
     }
 
@@ -221,17 +224,18 @@
     }
 
     .num-btn .sub {
-      font-size: 8px;
+      font-size: 7.5px;
       color: #94a3b8;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.4px;
+      margin-top: 1px;
     }
 
-    /* Share Modal / Bar */
+    /* Share Panel */
     .share-panel {
-      margin-top: 16px;
-      width: 310px;
-      background: rgba(255, 255, 255, 0.07);
-      border: 1px solid rgba(255, 255, 255, 0.15);
+      margin-top: 14px;
+      width: 320px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
       border-radius: 16px;
       padding: 12px;
       text-align: center;
@@ -239,10 +243,11 @@
     }
 
     .share-title {
-      font-size: 12px;
+      font-size: 11px;
       color: #cbd5e1;
-      margin-bottom: 10px;
+      margin-bottom: 9px;
       font-weight: bold;
+      letter-spacing: 0.5px;
     }
 
     .share-buttons {
@@ -263,7 +268,6 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      transition: opacity 0.2s;
     }
 
     .share-btn:hover { opacity: 0.9; }
@@ -273,7 +277,7 @@
     .btn-wa { background: #25D366; color: #0b141a; }
 
     .footer-credit {
-      margin-top: 14px;
+      margin-top: 12px;
       font-size: 12px;
       color: #94a3b8;
     }
@@ -287,7 +291,7 @@
 </head>
 <body>
 
-  <div class="nokia-phone">
+  <div class="nokia-phone" id="phoneShell">
     <div class="earpiece"></div>
     <div class="brand-logo">NOKIA</div>
 
@@ -301,44 +305,44 @@
     <!-- Navigation Cluster -->
     <div class="nav-cluster">
       <div class="soft-col">
-        <button class="btn-soft" onclick="handleInput('SELECT')">—</button>
-        <button class="btn-soft btn-call" onclick="handleInput('SELECT')">📞</button>
+        <button class="btn-soft" data-key="SELECT">OK</button>
+        <button class="btn-soft btn-call" data-key="SELECT">📞</button>
       </div>
 
       <div class="dpad">
-        <button style="grid-area: up" onclick="handleInput('UP')">▲</button>
-        <button style="grid-area: left" onclick="handleInput('LEFT')">◄</button>
-        <button class="center-btn" onclick="handleInput('HIT')">OK</button>
-        <button style="grid-area: right" onclick="handleInput('RIGHT')">►</button>
-        <button style="grid-area: down" onclick="handleInput('DOWN')">▼</button>
+        <button style="grid-area: up" data-key="UP">▲</button>
+        <button style="grid-area: left" data-key="LEFT">◄</button>
+        <button class="center-btn" data-key="HIT">●</button>
+        <button style="grid-area: right" data-key="RIGHT">►</button>
+        <button style="grid-area: down" data-key="DOWN">▼</button>
       </div>
 
       <div class="soft-col">
-        <button class="btn-soft" onclick="toggleSound()">🔊</button>
-        <button class="btn-soft btn-end" onclick="resetToMenu()">✖</button>
+        <button class="btn-soft" id="soundBtn" data-key="SOUND">🔊</button>
+        <button class="btn-soft btn-end" data-key="BACK">✖</button>
       </div>
     </div>
 
     <!-- Numeric Keypad -->
     <div class="keypad">
-      <button class="num-btn" onclick="handleInput('1')"><span class="digit">1</span><span class="sub">.,?!</span></button>
-      <button class="num-btn" onclick="handleInput('2')"><span class="digit">2</span><span class="sub">abc</span></button>
-      <button class="num-btn" onclick="handleInput('3')"><span class="digit">3</span><span class="sub">def</span></button>
-      <button class="num-btn" onclick="handleInput('4')"><span class="digit">4</span><span class="sub">ghi</span></button>
-      <button class="num-btn" onclick="handleInput('5')"><span class="digit">5</span><span class="sub">jkl • HIT</span></button>
-      <button class="num-btn" onclick="handleInput('6')"><span class="digit">6</span><span class="sub">mno</span></button>
-      <button class="num-btn" onclick="handleInput('7')"><span class="digit">7</span><span class="sub">pqrs</span></button>
-      <button class="num-btn" onclick="handleInput('8')"><span class="digit">8</span><span class="sub">tuv</span></button>
-      <button class="num-btn" onclick="handleInput('9')"><span class="digit">9</span><span class="sub">wxyz</span></button>
-      <button class="num-btn" onclick="handleInput('*')"><span class="digit">*</span><span class="sub">+</span></button>
-      <button class="num-btn" onclick="handleInput('0')"><span class="digit">0</span><span class="sub">_</span></button>
-      <button class="num-btn" onclick="handleInput('#')"><span class="digit">#</span><span class="sub">⇧</span></button>
+      <button class="num-btn" data-key="1"><span class="digit">1</span><span class="sub">.,?!</span></button>
+      <button class="num-btn" data-key="2"><span class="digit">2</span><span class="sub">abc ▲</span></button>
+      <button class="num-btn" data-key="3"><span class="digit">3</span><span class="sub">def</span></button>
+      <button class="num-btn" data-key="4"><span class="digit">4</span><span class="sub">ghi ◄</span></button>
+      <button class="num-btn" data-key="5"><span class="digit">5</span><span class="sub">jkl • HIT</span></button>
+      <button class="num-btn" data-key="6"><span class="digit">6</span><span class="sub">mno ►</span></button>
+      <button class="num-btn" data-key="7"><span class="digit">7</span><span class="sub">pqrs</span></button>
+      <button class="num-btn" data-key="8"><span class="digit">8</span><span class="sub">tuv ▼</span></button>
+      <button class="num-btn" data-key="9"><span class="digit">9</span><span class="sub">wxyz</span></button>
+      <button class="num-btn" data-key="*"><span class="digit">*</span><span class="sub">+</span></button>
+      <button class="num-btn" data-key="0"><span class="digit">0</span><span class="sub">_</span></button>
+      <button class="num-btn" data-key="#"><span class="digit">#</span><span class="sub">⇧</span></button>
     </div>
   </div>
 
-  <!-- Social Share Section -->
+  <!-- Social Share Panel -->
   <div class="share-panel">
-    <div class="share-title" id="shareLabel">SHARE YOUR HIGH SCORE</div>
+    <div class="share-title" id="shareLabel">SHARE YOUR NOKIA SCORE</div>
     <div class="share-buttons">
       <button class="share-btn btn-x" onclick="shareScore('x')">𝕏 Post on X</button>
       <button class="share-btn btn-fb" onclick="shareScore('fb')">f Facebook</button>
@@ -355,454 +359,334 @@
     const canvas = document.getElementById('gameCanvas');
     const ctx = canvas.getContext('2d');
 
-    // Nokia 1600 Color Palette
+    // Nokia 1600 Monochrome Green LCD Palette
     const BG = '#8bac0f';
     const DARK = '#0f380f';
     const MID = '#306230';
+    const LIGHT = '#9bbc0f';
 
-    // Game State
-    let state = 'MENU'; // MENU, PLAYING, RESULT, GAMEOVER
-    let oversOptions = [2, 5, 10];
-    let selectedOversIdx = 0;
+    // Menu & Modes
+    const MENU_ITEMS = [
+      'BATTING (2 OV)',
+      'BOWLING (2 OV)',
+      'HIGH-SCORE MODE',
+      'DAILY CHALLENGE',
+      'LEADERBOARD'
+    ];
+    let menuIdx = 0;
+    let screen = 'MENU'; // MENU, PLAYING, RESULT, DAILY, LEADERBOARD, GAMEOVER
+    let gameMode = 'BATTING'; // BATTING, BOWLING, HIGHSCORE
+
+    // Match Stats
     let totalBalls = 12;
     let ballsBowled = 0;
     let runs = 0;
     let wickets = 0;
     let maxWickets = 3;
-    let highScore = parseInt(localStorage.getItem('nokia1600_cricket_hs') || '0', 10);
+    let sixesCount = 0;
+    let foursCount = 0;
+    let targetRuns = 0; // Used in Bowling mode
+    let frameTick = 0;
     let soundEnabled = true;
 
-    // Ball & Batting Physics
-    let ball = {
-      x: 96,
-      y: 28,
-      vy: 0,
-      vx: 0,
-      radius: 2.5,
-      active: false,
-      hit: false,
-      resultText: '',
-      timer: 0
-    };
-
-    let batsman = {
-      swinging: false,
-      swingTimer: 0,
-      shotDirection: 0 // -1 left, 0 straight, 1 right
-    };
-
-    let fielders = [
-      { x: 35, y: 55 },
-      { x: 157, y: 55 },
-      { x: 25, y: 95 },
-      { x: 167, y: 95 },
-      { x: 60, y: 40 },
-      { x: 132, y: 40 }
+    // Persistent Storage
+    let highScore = parseInt(localStorage.getItem('n1600_hs') || '0', 10);
+    let playerTag = localStorage.getItem('n1600_tag') || 'YOU';
+    let leaderboard = JSON.parse(localStorage.getItem('n1600_lb') || 'null') || [
+      { name: 'RNG', score: 68 },
+      { name: 'SRT', score: 54 },
+      { name: 'MSD', score: 42 },
+      { name: 'VKD', score: 30 },
+      { name: 'NOK', score: 18 }
     ];
 
-    // Retro Nokia Buzzer Audio
+    // Daily Challenge System (Date-Seeded)
+    const todayKey = new Date().toISOString().slice(0, 10);
+    const DAILY_POOL = [
+      { id: 'runs30', title: 'SCORE 30+ RUNS', desc: 'In Batting Mode (2 Ov)', check: () => gameMode === 'BATTING' && runs >= 30 },
+      { id: 'six3', title: 'SMASH 3 SIXES', desc: 'In any single innings', check: () => sixesCount >= 3 },
+      { id: 'bowl3', title: 'TAKE 3 WICKETS', desc: 'Bowl out AI in Bowling', check: () => gameMode === 'BOWLING' && wickets >= 3 },
+      { id: 'hs40', title: 'REACH 40+ RUNS', desc: 'In High-Score Mode', check: () => gameMode === 'HIGHSCORE' && runs >= 40 }
+    ];
+    const dayNumber = Math.floor(Date.now() / 86400000);
+    const todaysChallenge = DAILY_POOL[dayNumber % DAILY_POOL.length];
+    let dailyCompleted = localStorage.getItem('n1600_daily_' + todayKey) === 'true';
+    let dailyStreak = parseInt(localStorage.getItem('n1600_streak') || '0', 10);
+
+    // Entities & Animation State
+    let ball = {
+      x: 96, y: 28, vx: 0, vy: 0,
+      radius: 2.5, active: false, hit: false,
+      bounceY: 82, bounced: false,
+      resultText: '', timer: 0
+    };
+
+    let bowler = { x: 86, y: 20, runStep: 0, phase: 'IDLE' }; // IDLE, RUNUP, BOWLED
+    let batsman = { x: 88, y: 105, swinging: false, swingTimer: 0, dir: 0 };
+
+    // Bowling Mode Aiming Cursor
+    let bowlAimX = 96;
+    let bowlAimDir = 1;
+    let bowlPhase = 'AIM'; // AIM, DELIVERY
+
+    let fielders = [
+      { x: 34, y: 54, baseX: 34, baseY: 54 },
+      { x: 158, y: 54, baseX: 158, baseY: 54 },
+      { x: 24, y: 94, baseX: 24, baseY: 94 },
+      { x: 168, y: 94, baseX: 168, baseY: 94 },
+      { x: 60, y: 38, baseX: 60, baseY: 38 },
+      { x: 132, y: 38, baseX: 132, baseY: 38 }
+    ];
+
+    // Retro Nokia Buzzer Audio Engine
     const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    function beep(freq, duration = 0.08, type = 'square') {
+    function playTone(freq, dur = 0.08, delay = 0) {
       if (!soundEnabled) return;
       if (audioCtx.state === 'suspended') audioCtx.resume();
       const osc = audioCtx.createOscillator();
       const gain = audioCtx.createGain();
-      osc.type = type;
-      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-      gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+      osc.type = 'square';
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
+      gain.gain.setValueAtTime(0.07, audioCtx.currentTime + delay);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + dur);
       osc.connect(gain);
       gain.connect(audioCtx.destination);
-      osc.start();
-      osc.stop(audioCtx.currentTime + duration);
+      osc.start(audioCtx.currentTime + delay);
+      osc.stop(audioCtx.currentTime + delay + dur);
     }
 
-    function toggleSound() {
-      soundEnabled = !soundEnabled;
-      if (soundEnabled) beep(880, 0.1);
+    // Classic Nokia Tune snippet on startup/victory
+    function playNokiaJingle() {
+      const notes = [
+        [1318, 0.1, 0], [1174, 0.1, 0.11], [739, 0.18, 0.22], [830, 0.18, 0.41],
+        [1108, 0.1, 0.60], [987, 0.1, 0.71], [587, 0.18, 0.82], [659, 0.18, 1.01],
+        [987, 0.1, 1.20], [880, 0.1, 1.31], [554, 0.18, 1.42], [659, 0.18, 1.61],
+        [880, 0.35, 1.80]
+      ];
+      notes.forEach(([f, d, t]) => playTone(f, d, t));
     }
 
-    function resetToMenu() {
-      state = 'MENU';
-      beep(440, 0.08);
+    // Tactile Vibration & Visual Button Shake
+    function triggerVibrate(btnElement) {
+      if (navigator.vibrate) {
+        navigator.vibrate(25);
+      }
+      if (btnElement) {
+        btnElement.classList.remove('vibrate-press');
+        void btnElement.offsetWidth; // trigger reflow
+        btnElement.classList.add('vibrate-press');
+      }
     }
 
-    function startGame() {
-      totalBalls = oversOptions[selectedOversIdx] * 6;
+    // Attach click/touch listeners to all buttons
+    document.querySelectorAll('[data-key]').forEach(btn => {
+      btn.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        triggerVibrate(btn);
+        handleInput(btn.getAttribute('data-key'));
+      });
+    });
+
+    function startMatch(mode) {
+      gameMode = mode;
       ballsBowled = 0;
       runs = 0;
       wickets = 0;
-      state = 'PLAYING';
-      beep(660, 0.1);
-      setTimeout(() => beep(880, 0.12), 100);
-      bowlNextBall();
+      sixesCount = 0;
+      foursCount = 0;
+      maxWickets = 3;
+
+      if (mode === 'BATTING') {
+        totalBalls = 12;
+      } else if (mode === 'BOWLING') {
+        totalBalls = 12;
+        targetRuns = 18 + Math.floor(Math.random() * 10);
+      } else if (mode === 'HIGHSCORE') {
+        totalBalls = 999; // Endless until 3 wickets fall
+      }
+
+      playTone(660, 0.08, 0);
+      playTone(880, 0.12, 0.09);
+      prepareNextDelivery();
     }
 
-    function bowlNextBall() {
-      if (ballsBowled >= totalBalls || wickets >= maxWickets) {
-        endGame();
+    function prepareNextDelivery() {
+      if ((gameMode !== 'HIGHSCORE' && ballsBowled >= totalBalls) || wickets >= maxWickets) {
+        finishMatch();
         return;
       }
-      state = 'PLAYING';
-      ball.x = 96 + (Math.random() * 12 - 6);
-      ball.y = 28;
-      ball.vy = 1.45 + Math.random() * 0.85; // Variable speed
-      ball.vx = (96 - ball.x) * 0.015 + (Math.random() * 0.3 - 0.15);
-      ball.active = true;
+      if (gameMode === 'BOWLING' && runs >= targetRuns) {
+        finishMatch();
+        return;
+      }
+
+      screen = 'PLAYING';
+      ball.active = false;
       ball.hit = false;
+      ball.bounced = false;
       ball.resultText = '';
+      bowler.y = 18;
+      bowler.phase = 'RUNUP';
+      bowlPhase = 'AIM';
+      bowlAimX = 96;
+
+      if (gameMode === 'BATTING' || gameMode === 'HIGHSCORE') {
+        // AI Bowler runs up automatically
+        setTimeout(() => {
+          if (screen === 'PLAYING') releaseBall(96 + (Math.random() * 14 - 7), 1.55 + Math.random() * 0.85);
+        }, 420);
+      }
     }
 
-    function endGame() {
-      state = 'GAMEOVER';
-      if (runs > highScore) {
+    function releaseBall(startX, speedY) {
+      bowler.phase = 'BOWLED';
+      ball.x = startX;
+      ball.y = 32;
+      ball.vy = speedY;
+      ball.vx = (96 - startX) * 0.018 + (Math.random() * 0.28 - 0.14);
+      ball.active = true;
+      ball.bounced = false;
+      playTone(420, 0.05);
+    }
+
+    function finishMatch() {
+      screen = 'GAMEOVER';
+
+      // Update High Score & Leaderboard
+      if (gameMode !== 'BOWLING' && runs > highScore) {
         highScore = runs;
-        localStorage.setItem('nokia1600_cricket_hs', highScore);
+        localStorage.setItem('n1600_hs', highScore);
       }
-      document.getElementById('shareLabel').innerText = `SCORE: ${runs}/${wickets} • SHARE NOW!`;
-      beep(523, 0.12);
-      setTimeout(() => beep(659, 0.12), 130);
-      setTimeout(() => beep(784, 0.25), 260);
+      if (gameMode !== 'BOWLING' && runs > 0) {
+        updateLeaderboard(playerTag, runs);
+      }
+
+      // Check Daily Challenge
+      if (!dailyCompleted && todaysChallenge.check()) {
+        dailyCompleted = true;
+        dailyStreak++;
+        localStorage.setItem('n1600_daily_' + todayKey, 'true');
+        localStorage.setItem('n1600_streak', dailyStreak);
+        playNokiaJingle();
+      } else {
+        playTone(523, 0.12, 0);
+        playTone(659, 0.12, 0.13);
+        playTone(784, 0.25, 0.26);
+      }
+
+      const summary = gameMode === 'BOWLING'
+        ? (runs < targetRuns ? `WON! DEFENDED ${targetRuns}` : `LOST! AI CHASED ${targetRuns}`)
+        : `SCORE: ${runs}/${wickets}`;
+      document.getElementById('shareLabel').innerText = `${summary} • SHARE NOW!`;
+    }
+
+    function updateLeaderboard(name, score) {
+      leaderboard.push({ name, score });
+      leaderboard.sort((a, b) => b.score - a.score);
+      leaderboard = leaderboard.slice(0, 5);
+      localStorage.setItem('n1600_lb', JSON.stringify(leaderboard));
     }
 
     function swingBat(dir = 0) {
-      if (state !== 'PLAYING' || batsman.swinging) return;
+      if (screen !== 'PLAYING' || batsman.swinging) return;
       batsman.swinging = true;
       batsman.swingTimer = 14;
-      batsman.shotDirection = dir;
-      beep(320, 0.05);
+      batsman.dir = dir;
+      playTone(300, 0.05);
 
-      // Check timing window (sweet spot around y = 104 to 116)
       if (ball.active && !ball.hit) {
-        const dist = Math.abs(ball.y - 110);
+        const dist = Math.abs(ball.y - 108);
         if (dist <= 13) {
           ball.hit = true;
           ballsBowled++;
           let scored = 0;
           let label = '';
 
-          if (dist <= 2.5) {
+          if (dist <= 2.4) {
             scored = 6;
+            sixesCount++;
             label = 'SIX! 6';
-            beep(987, 0.2);
-          } else if (dist <= 5.5) {
+            playTone(987, 0.22);
+          } else if (dist <= 5.4) {
             scored = 4;
+            foursCount++;
             label = 'FOUR! 4';
-            beep(784, 0.15);
-          } else if (dist <= 9) {
-            scored = Math.random() > 0.4 ? 2 : 1;
+            playTone(784, 0.16);
+          } else if (dist <= 9.2) {
+            scored = Math.random() > 0.45 ? 2 : 1;
             label = `${scored} RUN${scored > 1 ? 'S' : ''}`;
-            beep(600, 0.1);
+            playTone(620, 0.1);
           } else {
-            // Edge catch chance
             if (Math.random() < 0.45) {
               wickets++;
               label = 'CAUGHT OUT!';
-              beep(180, 0.3);
+              playTone(170, 0.32);
             } else {
               scored = 1;
               label = '1 RUN';
-              beep(550, 0.1);
+              playTone(550, 0.1);
             }
           }
 
           runs += scored;
           ball.resultText = label;
-          // Send ball flying into field
-          const angle = (dir * 0.6) + (Math.random() * 0.5 - 0.25);
-          ball.vy = -3.2;
-          ball.vx = Math.sin(angle) * 3.5;
-          state = 'RESULT';
-          ball.timer = 55;
+          const angle = (dir * 0.65) + (Math.random() * 0.4 - 0.2);
+          ball.vy = -3.3;
+          ball.vx = Math.sin(angle) * 3.6;
+          screen = 'RESULT';
+          ball.timer = 52;
         }
       }
+    }
+
+    function executeBowlingDelivery() {
+      if (bowlPhase !== 'AIM') return;
+      bowlPhase = 'DELIVERY';
+      releaseBall(bowlAimX, 1.85 + Math.random() * 0.55);
     }
 
     function handleInput(key) {
-      if (state === 'MENU') {
-        if (key === 'LEFT' || key === '4') {
-          selectedOversIdx = (selectedOversIdx + oversOptions.length - 1) % oversOptions.length;
-          beep(520, 0.05);
-        } else if (key === 'RIGHT' || key === '6') {
-          selectedOversIdx = (selectedOversIdx + 1) % oversOptions.length;
-          beep(520, 0.05);
+      if (key === 'SOUND') {
+        soundEnabled = !soundEnabled;
+        document.getElementById('soundBtn').innerText = soundEnabled ? '🔊' : '🔇';
+        if (soundEnabled) playTone(880, 0.08);
+        return;
+      }
+
+      if (key === 'BACK') {
+        screen = 'MENU';
+        playTone(440, 0.07);
+        return;
+      }
+
+      if (screen === 'MENU') {
+        if (key === 'UP' || key === '2') {
+          menuIdx = (menuIdx + MENU_ITEMS.length - 1) % MENU_ITEMS.length;
+          playTone(540, 0.05);
+        } else if (key === 'DOWN' || key === '8') {
+          menuIdx = (menuIdx + 1) % MENU_ITEMS.length;
+          playTone(540, 0.05);
         } else if (key === 'SELECT' || key === 'HIT' || key === '5') {
-          startGame();
+          if (menuIdx === 0) startMatch('BATTING');
+          else if (menuIdx === 1) startMatch('BOWLING');
+          else if (menuIdx === 2) startMatch('HIGHSCORE');
+          else if (menuIdx === 3) { screen = 'DAILY'; playTone(660, 0.08); }
+          else if (menuIdx === 4) { screen = 'LEADERBOARD'; playTone(660, 0.08); }
         }
         return;
       }
 
-      if (state === 'GAMEOVER') {
+      if (screen === 'DAILY') {
         if (key === 'SELECT' || key === 'HIT' || key === '5') {
-          startGame();
+          // Launch relevant mode for today's challenge
+          if (todaysChallenge.id === 'bowl3') startMatch('BOWLING');
+          else if (todaysChallenge.id === 'hs40') startMatch('HIGHSCORE');
+          else startMatch('BATTING');
         }
         return;
       }
 
-      if (state === 'PLAYING') {
-        if (['1', '4', '7', 'LEFT'].includes(key)) swingBat(-1);
-        else if (['3', '6', '9', 'RIGHT'].includes(key)) swingBat(1);
-        else if (['2', '5', '8', '0', 'HIT', 'UP', 'DOWN', 'SELECT'].includes(key)) swingBat(0);
-      }
-    }
-
-    // Keyboard Support
-    window.addEventListener('keydown', (e) => {
-      if (['ArrowLeft', 'a', 'A'].includes(e.key)) handleInput('LEFT');
-      else if (['ArrowRight', 'd', 'D'].includes(e.key)) handleInput('RIGHT');
-      else if ([' ', 'Enter', 'ArrowUp', 'w', 'W'].includes(e.key)) {
-        e.preventDefault();
-        handleInput('HIT');
-      } else if (e.key >= '0' && e.key <= '9') {
-        handleInput(e.key);
-      }
-    });
-
-    function update() {
-      if (batsman.swinging) {
-        batsman.swingTimer--;
-        if (batsman.swingTimer <= 0) batsman.swinging = false;
-      }
-
-      if (state === 'PLAYING' && ball.active) {
-        ball.x += ball.vx;
-        ball.y += ball.vy;
-
-        // Bowled!
-        if (ball.y >= 119 && !ball.hit) {
-          ball.active = false;
-          ballsBowled++;
-          wickets++;
-          ball.resultText = 'BOWLED!';
-          beep(150, 0.35);
-          state = 'RESULT';
-          ball.timer = 55;
-        }
-      } else if (state === 'RESULT') {
-        ball.x += ball.vx;
-        ball.y += ball.vy;
-        ball.timer--;
-        if (ball.timer <= 0) {
-          bowlNextBall();
-        }
-      }
-    }
-
-    function drawPixelText(text, x, y, size = 10, align = 'center') {
-      ctx.fillStyle = DARK;
-      ctx.font = `bold ${size}px "Courier New", monospace`;
-      ctx.textAlign = align;
-      ctx.fillText(text, x, y);
-    }
-
-    function draw() {
-      ctx.fillStyle = BG;
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-      // Outer border
-      ctx.strokeStyle = DARK;
-      ctx.lineWidth = 2;
-      ctx.strokeRect(2, 2, canvas.width - 4, canvas.height - 4);
-
-      if (state === 'MENU') {
-        // Header bar
-        ctx.fillStyle = DARK;
-        ctx.fillRect(4, 4, canvas.width - 8, 16);
-        ctx.fillStyle = BG;
-        ctx.font = 'bold 11px "Courier New", monospace';
-        ctx.textAlign = 'center';
-        ctx.fillText('NOKIA 1600 CRICKET', 96, 15);
-
-        // Pixel Trophy / Bat icon
-        ctx.fillStyle = DARK;
-        ctx.fillRect(92, 28, 8, 20);
-        ctx.fillRect(94, 22, 4, 6);
-        ctx.beginPath();
-        ctx.arc(107, 44, 4, 0, Math.PI * 2);
-        ctx.fill();
-
-        drawPixelText(`OVERS: < ${oversOptions[selectedOversIdx]} >`, 96, 66, 11);
-        drawPixelText(`HIGH SCORE: ${highScore}`, 96, 82, 10);
-        drawPixelText('PRESS 5 / OK TO BAT', 96, 102, 10);
-
-        // Credit line inside LCD
-        ctx.fillStyle = MID;
-        ctx.font = 'bold 9px "Courier New", monospace';
-        ctx.fillText('Created by @ranghad_', 96, 124);
-        return;
-      }
-
-      // Top HUD
-      ctx.fillStyle = DARK;
-      ctx.fillRect(2, 2, canvas.width - 4, 15);
-      ctx.fillStyle = BG;
-      ctx.font = 'bold 10px "Courier New", monospace';
-      ctx.textAlign = 'left';
-      const ovDisplay = `${Math.floor(ballsBowled / 6)}.${ballsBowled % 6}/${totalBalls / 6}`;
-      ctx.fillText(`RUN:${runs}/${wickets}`, 6, 13);
-      ctx.textAlign = 'right';
-      ctx.fillText(`OV:${ovDisplay}`, 186, 13);
-
-      // Cricket Pitch
-      ctx.strokeStyle = MID;
-      ctx.lineWidth = 1;
-      ctx.strokeRect(76, 26, 40, 96);
-
-      // Crease lines
-      ctx.beginPath();
-      ctx.moveTo(72, 34); ctx.lineTo(120, 34);
-      ctx.moveTo(72, 112); ctx.lineTo(120, 112);
-      ctx.stroke();
-
-      // Wickets (Top & Bottom)
-      ctx.fillStyle = DARK;
-      ctx.fillRect(91, 24, 2, 7);
-      ctx.fillRect(95, 24, 2, 7);
-      ctx.fillRect(99, 24, 2, 7);
-
-      ctx.fillRect(91, 117, 2, 7);
-      ctx.fillRect(95, 117, 2, 7);
-      ctx.fillRect(99, 117, 2, 7);
-
-      // Fielders
-      fielders.forEach(f => {
-        ctx.fillRect(f.x - 2, f.y - 4, 4, 4);
-        ctx.fillRect(f.x - 3, f.y, 6, 5);
-      });
-
-      // Bowler
-      ctx.fillRect(86, 24, 4, 4);
-      ctx.fillRect(85, 28, 6, 6);
-
-      // Batsman
-      ctx.fillRect(84, 103, 5, 5); // Head
-      ctx.fillRect(83, 108, 7, 8); // Body
-
-      // Bat animation
-      ctx.save();
-      ctx.translate(90, 111);
-      if (batsman.swinging) {
-        ctx.rotate(-1.1 + batsman.shotDirection * 0.4);
-      } else {
-        ctx.rotate(0.3);
-      }
-      ctx.fillRect(0, -2, 12, 3);
-      ctx.restore();
-
-      // Ball
-      if (ball.y > 16 && ball.y < 134 && ball.x > 4 && ball.x < 188) {
-        ctx.beginPath();
-        ctx.arc(ball.x, ball.y, ball.radius, 0, Math.PI * 2);
-        ctx.fill();
-      }
-
-      // Result Banner
-      if (state === 'RESULT') {
-        ctx.fillStyle = BG;
-        ctx.fillRect(36, 54, 120, 22);
-        ctx.strokeStyle = DARK;
-        ctx.lineWidth = 2;
-        ctx.strokeRect(36, 54, 120, 22);
-        drawPixelText(ball.resultText, 96, 69, 12);
-      }
-
-      // Game Over Overlay
-      if (state === 'GAMEOVER') {
-        ctx.fillStyle = BG;
-        ctx.fillRect(16, 26, 160, 88);
-        ctx.strokeStyle = DARK;
-        ctx.lineWidth = 2;
-        ctx.strokeRect(16, 26, 160, 88);
-
-        drawPixelText('INNINGS OVER!', 96, 42, 12);
-        drawPixelText(`SCORE: ${runs}/${wickets}`, 96, 58, 12);
-        drawPixelText(`BEST: ${highScore}`, 96, 73, 10);
-        drawPixelText('PRESS 5 TO REPLAY', 96, 90, 10);
-        ctx.fillStyle = MID;
-        ctx.font = 'bold 8px "Courier New", monospace';
-        ctx.fillText('Created by @ranghad_', 96, 106);
-      }
-    }
-
-    function loop() {
-      update();
-      draw();
-      requestAnimationFrame(loop);
-    }
-
-    // Social Share Logic
-    function getShareText() {
-      const scoreToShare = state === 'GAMEOVER' ? `${runs}/${wickets}` : `${highScore} (Best)`;
-      return `🏏 I scored ${scoreToShare} in Nokia 1600 Cricket! Can you beat my score? Play now! Created by @ranghad_`;
-    }
-
-    function shareScore(platform) {
-      const text = encodeURIComponent(getShareText());
-      const url = encodeURIComponent(window.location.href);
-
-      let shareUrl = '';
-      if (platform === 'x') {
-        shareUrl = `https://twitter.com/intent/tweet?text=${text}&url=${url}`;
-      } else if (platform === 'fb') {
-        shareUrl = `https://www.facebook.com/sharer/sharer.php?u=${url}&quote=${text}`;
-      } else if (platform === 'wa') {
-        shareUrl = `https://api.whatsapp.com/send?text=${text}%20${url}`;
-      }
-      window.open(shareUrl, '_blank', 'noopener,noreferrer');
-    }
-
-    // Generate Shareable PNG Card for Instagram Stories/Posts
-    function downloadScoreCard() {
-      const card = document.createElement('canvas');
-      card.width = 600;
-      card.height = 600;
-      const c = card.getContext('2d');
-
-      // Background
-      c.fillStyle = '#8bac0f';
-      c.fillRect(0, 0, 600, 600);
-
-      // Nokia Pixel Border
-      c.strokeStyle = '#0f380f';
-      c.lineWidth = 16;
-      c.strokeRect(24, 24, 552, 552);
-
-      // Header Banner
-      c.fillStyle = '#0f380f';
-      c.fillRect(48, 48, 504, 70);
-      c.fillStyle = '#8bac0f';
-      c.font = 'bold 34px "Courier New", monospace';
-      c.textAlign = 'center';
-      c.fillText('NOKIA 1600 CRICKET', 300, 94);
-
-      // Score Display
-      const displayScore = state === 'GAMEOVER' ? `${runs}/${wickets}` : `${highScore}`;
-      const label = state === 'GAMEOVER' ? 'FINAL SCORE' : 'HIGH SCORE';
-
-      c.fillStyle = '#0f380f';
-      c.font = 'bold 32px "Courier New", monospace';
-      c.fillText(label, 300, 210);
-
-      c.font = 'bold 110px "Courier New", monospace';
-      c.fillText(displayScore, 300, 330);
-
-      c.font = 'bold 26px "Courier New", monospace';
-      c.fillText(`BEST SCORE: ${highScore}`, 300, 405);
-
-      // Footer Credit
-      c.fillStyle = '#306230';
-      c.font = 'bold 24px "Courier New", monospace';
-      c.fillText('Created by @ranghad_', 300, 520);
-
-      const link = document.createElement('a');
-      link.download = `nokia-1600-cricket-${displayScore.replace('/', '-')}.png`;
-      link.href = card.toDataURL('image/png');
-      link.click();
-
-      alert('Scorecard image downloaded! Upload it directly to your Instagram Story or Post.');
-    }
-
-    loop();
-  </script>
-</body>
-</html>
+      if (screen === 'LEADERBOARD') {
+        if (key === 'SELECT' || key === 'HIT' || key === '5') {
+          const newTag = prompt('Enter 3-letter arcade tag:', playerTag);
+          if (newTag && newTag.trim().length > 0) {
